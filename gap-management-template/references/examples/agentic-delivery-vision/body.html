@@ -1,0 +1,194 @@
+<h1 class="section"><span class="num">1</span>Overview</h1>
+
+<div class="summary">
+  <p class="lead">The Agentic Delivery System is GAP's platform for building specialized AI agents that each do one job well, under GAP's control. Its first four business use cases — three in People Ops, one in Learning &amp; Development — were chosen on purpose: they are <strong>basic problems with a high impact</strong>.</p>
+  <p class="lead" style="margin-bottom:0">Basic does not mean small. Each one removes hours of repetitive work, and each one makes the platform gain a capability — approved email, exact business rules, sensitive-data handling, Google Drive — that every later use case reuses. The improvements under way, above all <strong>private team spaces and access</strong>, are also what later lets these agents be connected. This document explains that path: from single agents to <strong>complete business processes run end to end</strong>, with people deciding at the points that matter.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><span class="n">4</span><span class="l">first use cases, chosen for high impact and low complexity</span></div>
+  <div class="stat"><span class="n">6</span><span class="l">business capabilities they build, reused by every later use case</span></div>
+  <div class="stat"><span class="n">4</span><span class="l">levels, from a single task to a complete process</span></div>
+  <div class="stat amber"><span class="n">0</span><span class="l">decisions about a person taken by the AI, at any level</span></div>
+</div>
+
+<h2>In this document</h2>
+<ul>
+  <li><strong>Why we start with basic, high-impact problems</strong>, and the test each one passes (section 2).</li>
+  <li><strong>How the platform runs today</strong> and where it stops (section 3).</li>
+  <li><strong>What the improvements bring</strong> — for the first use cases and for what comes after (section 4).</li>
+  <li><strong>The first use cases</strong> and what each one teaches the platform (section 5).</li>
+  <li><strong>The vision</strong>: four levels, from single agents to end-to-end processes, and what stays constant (section 6).</li>
+  <li><strong>How the next problems are chosen</strong>, and what the path depends on (sections 7–8).</li>
+</ul>
+<p class="muted small">Exhibits 1–4 on the next pages tell the same story in four pictures.</p>
+
+<div class="figure landscape"><img src="diagrams/v1-strategy.png" alt="Basic, high-impact problems first"><div class="caption"><b>Exhibit 1.</b> Why the first problems are basic and high-impact, and the test they pass (section 2).</div></div>
+<div class="figure landscape"><img src="diagrams/v2-building-blocks.png" alt="Platform layers from today to the vision"><div class="caption"><b>Exhibit 2.</b> What runs today, what the improvements add, and the layers the vision adds on top (sections 3–5).</div></div>
+<div class="figure landscape"><img src="diagrams/v3-levels.png" alt="Four levels from single tasks to end-to-end processes"><div class="caption"><b>Exhibit 3.</b> The four levels and what stays constant at every level (section 6).</div></div>
+<div class="figure landscape"><img src="diagrams/v4-end-to-end.png" alt="Team spaces connected into the promotion cycle"><div class="caption"><b>Exhibit 4.</b> How team spaces and shared access connect agents into a complete process (sections 4 and 6).</div></div>
+
+<h1 class="section"><span class="num">2</span>Why we start with basic, high-impact problems</h1>
+<p>The platform could have started with the most ambitious process in the company. It starts with the simplest problems that still matter, on purpose. A basic problem has <strong>a clear owner, rules that can be written down, and a result anyone can check</strong>. That makes it safe to automate with real data and quick to prove right or wrong. High impact makes it worth doing first: the owners already measure what it costs them — "10+ hours per awards cycle", in Itzel's words.</p>
+<p>The problem solved is only half of the value. Each first use case forces the platform to build something properly, once: security, a private space for the department, an approved way to send email, exact rules over spreadsheets. <strong>Those pieces stay.</strong> The next problem starts with them, and harder problems become reachable because they are made of the same pieces (Exhibit 1).</p>
+
+<h2>The selection test</h2>
+<p>Every candidate problem is checked against six questions. All four first use cases pass all six.</p>
+<table class="gap">
+  <thead><tr><th style="width:28%">Test</th><th>Why it matters</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Frequent and repetitive</strong></td><td>The time saved repeats every week, cycle or quarter — the value is real and visible to the owner.</td></tr>
+    <tr><td><strong>A clear owner</strong></td><td>One person knows the right answer, tunes the agent with us and checks its results.</td></tr>
+    <tr><td><strong>Rules can be written down</strong></td><td>Decisions come from rules the owner states, not from the AI's judgment — so results are exact and explainable.</td></tr>
+    <tr><td><strong>Easy to check</strong></td><td>The owner can tell at a glance whether a result is right, so mistakes are caught while the agent is tuned.</td></tr>
+    <tr><td><strong>People approve</strong></td><td>Nothing reaches an employee without a person's approval, so the worst case is a rejected draft.</td></tr>
+    <tr><td><strong>Builds something reusable</strong></td><td>The problem needs at least one capability other teams will use too, so the platform grows with every use case.</td></tr>
+  </tbody>
+</table>
+
+<h2>Tools and techniques</h2>
+<p>The platform gains tools — capabilities in its code — and techniques: ways of building agents that we prove once and then repeat. The techniques are why even the next basic problem gets faster.</p>
+<table class="gap">
+  <thead><tr><th style="width:32%">Technique</th><th>What it means</th><th style="width:24%">First proven by</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Rules decide; the AI explains</strong></td><td>Eligibility and limits come from versioned rules the owner approves.</td><td>Promotions, vacation alerts</td></tr>
+    <tr><td><strong>The AI never chooses recipients</strong></td><td>Each email is built by the platform from approved data and an approved template.</td><td>Vacation alerts, Promotions</td></tr>
+    <tr><td><strong>Test with the owner as the only recipient</strong></td><td>While a use case is tested, every email goes to its owner.</td><td>Every use case that sends email</td></tr>
+    <tr><td><strong>Keep only what the task needs</strong></td><td>HR files are reduced to the needed columns; the rest is discarded.</td><td>Vacation, Awards, Promotions</td></tr>
+    <tr><td><strong>Build by conversation, tune with the owner</strong></td><td>Agents are shaped in chat and adjusted against the owner's own results until they match.</td><td>All four</td></tr>
+    <tr><td><strong>Connect what works; don't rebuild it</strong></td><td>Existing automations stay and become steps: L&amp;D's nomination form flow, People Ops' onboarding automation.</td><td>Promotions, People Ops</td></tr>
+  </tbody>
+</table>
+
+<div class="callout blue"><span class="title">Context</span>GAP's own website names the traps of AI programs: "tools without workflow redesign" and "pilots without a path to production". Starting basic on a production-grade platform avoids both: every first use case runs on the same secured foundation that will carry complete processes.</div>
+
+<h1 class="section"><span class="num">3</span>How the platform runs today</h1>
+<p>The Agentic Delivery System turns a team's plain-language description into a working agent once an administrator approves it. Agents, their instructions and their routines are <strong>configuration, not software releases</strong>. Every department works through the same loop: people ask, agents prepare, people approve (Exhibit 2, layer 0).</p>
+<ul>
+  <li><strong>Agents as configuration</strong> — a new agent is approved in minutes; its instructions can be adjusted the same day.</li>
+  <li><strong>A team manager</strong> — the agent a team talks to first; it hands each request to the right specialist, in the conversation or as a background task.</li>
+  <li><strong>The review panel</strong> — agents draft; a person edits, approves or rejects every draft before it reaches another system.</li>
+  <li><strong>Routines</strong> — repeatable procedures an agent follows step by step, on request or on a schedule, with a report at the end of each run.</li>
+  <li><strong>Private memory</strong> — each agent has its own files and knowledge, and cannot read another agent's.</li>
+  <li><strong>Engineering use</strong> — agents draft work items that are delivered to Azure DevOps after review.</li>
+</ul>
+
+<h2>Where it stops today</h2>
+<ul>
+  <li><strong>One team space.</strong> Only the default space works end to end; departments cannot yet have private spaces.</li>
+  <li><strong>Short hand-offs.</strong> An agent can pass work to another only within the same team, and only one step deep.</li>
+  <li><strong>Routines start only when asked or on the main schedule</strong> — not when a file arrives or when another agent finishes.</li>
+  <li><strong>One outside system.</strong> Azure DevOps is the only system agents deliver to: no email, no Google Drive or Sheets.</li>
+</ul>
+<p>These limits are normal at this stage, and the readiness work removes the first ones. They also show what the vision needs next: <strong>agents that reach across teams safely, and steps that start each other</strong>.</p>
+
+<h1 class="section"><span class="num">4</span>What the improvements bring — now and later</h1>
+<p>The readiness specification groups the platform work in three workstreams: a secure foundation, private team spaces, and business capabilities. Each piece exists first for the use cases in front of us. <strong>Each one is also a building block of the vision.</strong></p>
+<table class="gap">
+  <thead><tr><th style="width:22%">Improvement</th><th style="width:37%">What it gives the first use cases</th><th>What it makes possible later</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Secure foundation</strong></td><td>Employee data can be used safely.</td><td>Processes that touch several systems, and client data.</td></tr>
+    <tr><td><strong>Private team spaces</strong></td><td>People Ops and L&amp;D each have their own agents, files and conversations.</td><td>Departments become the owners of steps in a larger process.</td></tr>
+    <tr><td><strong>Access to one agent</strong></td><td>A person outside People Ops can use the Process Librarian and nothing else.</td><td>Departments share agents on purpose: one team's agent does a step for another.</td></tr>
+    <tr><td><strong>Approved email</strong></td><td>Vacation reminders and DM nomination emails, sent after a person approves.</td><td>Every notice in every process, with the same guarantees.</td></tr>
+    <tr><td><strong>Business rules</strong></td><td>Vacation limits, promotion prerequisites, award vote counts.</td><td>Every eligibility, compliance and routing decision inside a process.</td></tr>
+    <tr><td><strong>Sensitive-data mode</strong></td><td>HR files handled with the minimum data.</td><td>A shared employee directory other agents can use without copying it.</td></tr>
+    <tr><td><strong>Google Drive and Sheets</strong></td><td>Read process documents and award nominations.</td><td>Read and update the sheets that run GAP's processes — for example, marking "nomination email sent" in the HR forecast.</td></tr>
+    <tr><td><strong>Automatic triggers</strong></td><td>Weekly sweeps; a run when a new file arrives.</td><td>One agent's result starts the next step.</td></tr>
+    <tr><td><strong>Spanish search</strong></td><td>Answers from People Ops documents, with a link to the source.</td><td>Every agent can consult GAP's standard processes.</td></tr>
+  </tbody>
+</table>
+
+<div class="callout"><span class="title">Team structure and access are the hinge</span>They are built now so each department's data stays private. The same mechanism — who may use which agent, inside which space — is what later lets the Promotions agent in L&amp;D ask a People Ops agent for something, receive only the agreed result, and continue. Without it, connecting agents would mean giving everyone access to everything (Exhibit 4).</div>
+
+<h1 class="section"><span class="num">5</span>The first use cases — and what each one teaches the platform</h1>
+<p>Each first use case removes a real, repeated task. Each one also teaches the platform something it will need for complete processes.</p>
+<table class="gap">
+  <thead><tr><th style="width:18%">Use case</th><th style="width:25%">Removes</th><th style="width:24%">Builds</th><th>Teaches the platform</th></tr></thead>
+  <tbody>
+    <tr><td><strong>Vacation-balance alerts</strong><br><span class="muted small">People Ops · Lina</span></td><td>The person-by-person review of balances and one-by-one reminders.</td><td>Business rules, approved email, sensitive-data mode, schedules.</td><td>A routine that runs on its own with one approval step.</td></tr>
+    <tr><td><strong>GAP Awards logistics</strong><br><span class="muted small">People Ops · Itzel</span></td><td>10+ hours per awards cycle of anonymizing, jury material, certificates and emails.</td><td>Anonymization, vote counts, certificates, approved email.</td><td>Several steps in order, with a person approving each stage — a small end-to-end process.</td></tr>
+    <tr><td><strong>Process knowledge assistant</strong><br><span class="muted small">People Ops · whole team</span></td><td>Time lost searching Shared Drives; inconsistent process documents.</td><td>Google Drive, Spanish search with sources.</td><td>Turning documents into standard processes — the map of what to automate next.</td></tr>
+    <tr><td><strong>Promotions nominations</strong><br><span class="muted small">L&amp;D · Yasmín, Victor</span></td><td>The by-hand prerequisite check and one-by-one emails to managers each cycle.</td><td>Business rules, approved email, never-twice protection.</td><td>The first two steps of a process its owners want fully connected.</td></tr>
+  </tbody>
+</table>
+
+<h2>Two of them already point to the vision</h2>
+<p><strong>GAP Awards is a small end-to-end process.</strong> Anonymize nominations, build the jury packet, count the votes, produce certificates, notify winners and nominees — with Itzel approving each stage. It is where the platform first learns to run several steps in order with a person at each gate.</p>
+<p><strong>The Process Librarian maps what to automate next.</strong> It brings every People Ops process into one standard format: steps, owner, inputs and decisions. A process written that way is exactly what an agent needs to automate it. The library becomes the inventory of candidate processes — and the specification each future agent follows.</p>
+
+<h1 class="section"><span class="num">6</span>The vision — from single agents to end-to-end processes</h1>
+<p>As agents accumulate, the value moves from what each agent does to what they do together. The platform grows through four levels (Exhibit 3). <strong>Each level reuses everything built for the one before</strong>; what changes is how much runs between decisions, not who makes them.</p>
+<table class="gap">
+  <thead><tr><th style="width:20%">Level</th><th style="width:28%">What runs</th><th style="width:26%">Where people decide</th><th>What the platform adds</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1 · Single tasks</strong></td><td>One agent does one task when a person asks.</td><td>Every output, before it leaves.</td><td>The secure foundation, team spaces and the six business capabilities.</td></tr>
+    <tr><td><strong>2 · Repeatable routines</strong></td><td>Agents run on a schedule or when a file arrives. New use cases are mostly configuration.</td><td>At the decision point: one approval per batch, plus anything flagged.</td><td>Triggers for every agent; routines that receive inputs.</td></tr>
+    <tr><td><strong>3 · Connected agents</strong></td><td>Agents hand work to each other, within and across departments.</td><td>At the hand-offs that matter, from one place that lists every pending decision.</td><td>Shared agents between departments; a shared employee directory; results that start the next step.</td></tr>
+    <tr><td><strong>4 · End-to-end processes</strong></td><td>A whole business process runs across agents and existing automations.</td><td>At defined points only; every run can be followed start to finish.</td><td>Process definitions; links to existing automations; end-to-end tracking.</td></tr>
+  </tbody>
+</table>
+
+<h2>What connects the agents</h2>
+<ul>
+  <li><strong>Private spaces that can share.</strong> Each department owns its agents and data, and can offer a specific agent to another department. Only the agreed result crosses.</li>
+  <li><strong>Steps that start each other.</strong> A form arriving, an email sent or a batch approved becomes the signal for the next step.</li>
+  <li><strong>One employee directory.</strong> A reduced directory owned by People Ops, used by every agent that needs it instead of each one importing its own copy.</li>
+  <li><strong>One place for decisions.</strong> People see everything waiting for them across agents, with the context to decide.</li>
+  <li><strong>Existing automations as steps.</strong> What teams already run — People Ops' onboarding automation, L&amp;D's form flow — is connected, not replaced.</li>
+  <li><strong>End-to-end tracking.</strong> Every run of a process can be followed across every agent and step it touched.</li>
+</ul>
+
+<h2>What it looks like: the promotion cycle</h2>
+<p>In discovery, L&amp;D described its target: once a person meets every requirement, one action sends the nomination request to their manager, starts the automated chain and keeps the deadlines; people step back in for the interviews. The first use case builds the first two steps — the prerequisite check and the approved nomination emails (Exhibit 4).</p>
+<p>The later steps reuse what exists. Reading the live forecast and marking "email sent" uses Google Sheets. Reminders to managers whose form has not arrived use triggers. An interviewer shortlist that L&amp;D chooses from uses business rules over a list of interviewers. Folders and feedback drafts use Google Drive and approved documents. L&amp;D's existing form flow keeps working — <strong>it becomes a step, not something replaced</strong>.</p>
+
+<h2>Beyond one process: the employee journey</h2>
+<p>Onboarding, vacation, recognition and promotions all serve the same employees, today through separate tools and spreadsheets. Connected, they become one journey: each department owns its steps and its data, hand-offs happen automatically, and people approve at the points they own. Sharing any employee data between departments follows its own data-handling record.</p>
+
+<h2>Beyond GAP</h2>
+<p>In the Promotions discovery, L&amp;D raised that a process GAP automates for itself — promotions, performance reviews — could become something GAP offers its clients. Internal use cases are how we learn what it really takes to put an agent into a business process. Every level reached internally is a capability GAP can describe from its own experience: <strong>we run on it, then we scale with it.</strong></p>
+
+<h2>What stays the same at every level</h2>
+<p>Connecting agents increases what runs between decisions. It does not change the safeguards.</p>
+<ul>
+  <li><strong>People decide.</strong> Owners write the rules and approve what reaches employees. No decision about a person is the AI's — the AI prepares, explains and drafts.</li>
+  <li><strong>Rules, not guesses.</strong> Decisions come from versioned rules approved by the business; the AI applies and explains them and cannot change them.</li>
+  <li><strong>Minimum data.</strong> Each department keeps its own data and only agreed results cross between teams. Sensitive data is never searchable and is deleted after a set period.</li>
+  <li><strong>Traceable and stoppable.</strong> Every step records who or what did it, with what input and why; any routine, shared agent or process can be switched off at once by its owner.</li>
+</ul>
+
+<h1 class="section"><span class="num">7</span>How the next problems are chosen</h1>
+<p>The selection test from section 2 applies to every new request. As the platform grows, one more question joins it: <strong>does it connect to something we already run?</strong></p>
+<ul>
+  <li><strong>The process is in the standard library</strong> — its steps, owner, inputs and decisions are already written down.</li>
+  <li><strong>It reuses existing capabilities</strong> — mostly configuration: rules, a template and a routine.</li>
+  <li><strong>Its neighbours already run as agents</strong> — connecting it is cheaper than building it alone, and it moves a process closer to end to end.</li>
+  <li><strong>It needs one new capability</strong> — worth building when other teams will reuse it; never built as a one-off.</li>
+</ul>
+<p>Each new use case either solves a basic problem with existing pieces or adds one capability for everyone. That is how the platform moves up the levels without ever building something only one team can use.</p>
+
+<h1 class="section"><span class="num">8</span>Dependencies</h1>
+<p>What the path relies on from outside the engineering team.</p>
+<table class="gap">
+  <thead><tr><th style="width:30%">Dependency</th><th style="width:22%">Provided by</th><th>Why it is needed</th></tr></thead>
+  <tbody>
+    <tr><td>Owners' rules and time</td><td>Department owners</td><td>Owners state the rules their agents apply and check results while agents are tuned.</td></tr>
+    <tr><td>Standard process documents</td><td>People Ops (Itzel), then each department</td><td>The standard library is the map of what to automate and the specification agents follow.</td></tr>
+    <tr><td>Platform readiness work</td><td>Platform Engineering</td><td>Layers 1–2 of Exhibit 2, described in the readiness specification.</td></tr>
+    <tr><td>Data-handling records for shared data</td><td>HR + Legal</td><td>Sharing employee data between departments needs its own record: what, why, who receives it and for how long.</td></tr>
+    <tr><td>A common employee identifier</td><td>HR and system owners</td><td>Connecting steps means matching the same person across the forecast, the directory and other HR exports.</td></tr>
+    <tr><td>Access to existing automations</td><td>Owners of the onboarding automation and the nomination form flow</td><td>Connecting them as steps, instead of rebuilding them.</td></tr>
+    <tr><td>Workspace setup</td><td>IT / Workspace admin</td><td>Sender mailboxes, the internal Google app and Drive folder access for each use case.</td></tr>
+  </tbody>
+</table>
+
+<h2>Appendix — terms used</h2>
+<p class="muted small">Companion documents: Agentic Delivery System — Platform Readiness Specification; People Ops AI Agents — Specification; Promotions Assistant — Specification. Engineering detail: Vision/Technical (composition architecture and the path between levels) and Improvements/IMP-01 to IMP-11.</p>
+<dl class="glossary" style="columns:2; column-gap:8mm">
+  <dt>Agent</dt><dd>An AI assistant set up for one job, with its own instructions, files and memory.</dd>
+  <dt>Team manager</dt><dd>The agent a team talks to first; it hands each request to the right specialist agent.</dd>
+  <dt>Capability</dt><dd>Something the platform can do for any agent — send approved email, apply business rules, read Google Drive.</dd>
+  <dt>Shared agent</dt><dd>An agent one department offers to another; only its agreed result crosses between them.</dd>
+  <dt>End-to-end process</dt><dd>A whole business process run across agents and existing automations, with people deciding at defined points.</dd>
+</dl>

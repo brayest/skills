@@ -1,0 +1,27 @@
+<!-- Only for documents where the user asked for a schedule: set "allow_dates": true in doc.json.
+     Starter: half-week timeline. 20 half-week columns = 10 weeks. Bar spanning half-weeks a..b (1-based, inclusive)
+     → grid-column: (a+1) / (b+2). Keep bar labels short (≈ 2 words per 2 half-weeks); put detail in the lane <small>. -->
+<div class="head">
+  <div><h1>TODO Timeline — the gates in one line</h1><div class="sub">TODO how the sequence works.</div></div>
+  <div class="meta"><img src="{{LOGO}}">TODO Program · Team<br>TODO Specification</div>
+</div>
+<div class="panel plain">
+  <div class="label">TODO Weeks of YYYY</div>
+  <div class="tg axis-rule" style="grid-template-columns: 240px repeat(20, 1fr)">
+    <div></div>
+    <div class="wk">TODO W1</div><div class="wk">W2</div><div class="wk">W3</div><div class="wk">W4</div><div class="wk">W5</div>
+    <div class="wk">W6</div><div class="wk">W7</div><div class="wk">W8</div><div class="wk">W9</div><div class="wk">W10</div>
+  </div>
+  <div class="tg" style="grid-template-columns: 240px repeat(20, 1fr)">
+    <div class="ln">TODO Lane<small>TODO detail</small></div><div class="bar navy" style="grid-column: 2 / 7">TODO short</div>
+    <div class="sep"></div>
+    <div class="ln">TODO Lane</div><div class="bar" style="grid-column: 7 / 12">TODO</div>
+    <div class="sep"></div>
+    <div class="ln">TODO Ongoing</div><div class="bar ghost" style="grid-column: 7 / 22">TODO</div>
+  </div>
+  <div class="tg" style="grid-template-columns: 240px repeat(20, 1fr); margin-top:6px">
+    <div class="ln" style="color:#8A6300">Gates</div>
+    <div class="ms" style="grid-column: 6 / 10">TODO date · gate<small>TODO meaning</small></div>
+  </div>
+</div>
+<div class="foot"><span>TODO program · Specification</span><span>Indicative dates; a gate opens only when its checks pass</span></div>

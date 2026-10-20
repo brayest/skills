@@ -1,0 +1,12 @@
+{
+  "title": "TODO Title — Specification",
+  "short_title": "TODO short running-header title",
+  "kicker": "Specification",
+  "subtitle": "TODO one sentence: what this document explains and for whom.",
+  "prepared_for": "GAP Leadership",
+  "prepared_by": "Platform Engineering",
+  "author": "Brayan Estuardo Lemus Salgado",
+  "tagline": "TODO short line echoing GAP's voice, with one <em>highlighted phrase</em>.",
+  "band_small": "GAP Internal · TODO program",
+  "output_name": "TODO-File-Name"
+}

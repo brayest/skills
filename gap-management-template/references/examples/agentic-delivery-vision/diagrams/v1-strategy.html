@@ -1,0 +1,104 @@
+<div class="head">
+  <div><h1>We start with basic problems that matter — each one builds what harder problems need</h1>
+  <div class="sub">The first use cases are simple to specify and save real time. Solving them gives the platform reusable capabilities and techniques. Those bring complex, high-impact processes within reach — and turn the next basic problems into configuration.</div></div>
+  <div class="meta"><img src="{{LOGO}}">Agentic Delivery System · Platform Engineering<br>Vision</div>
+</div>
+<style>
+  .qm { display: grid; grid-template-columns: 30px 1fr 128px 1fr; grid-template-rows: auto 70px auto 26px; }
+  .qm .ylab { grid-column: 1; grid-row: 1 / 4; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center;
+              font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gap-blue); }
+  .qm .xlab { grid-column: 2 / 5; grid-row: 4; text-align: center; padding-top: 8px;
+              font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--gap-blue); }
+  .q { border: 1.5px solid #8C8C8C; background: #fff; padding: 14px 16px 14px; }
+  .q .qk { font-size: 11px; font-weight: 700; letter-spacing: 1.3px; text-transform: uppercase; }
+  .q .qt { font-size: 17px; font-weight: 700; color: var(--gap-strong); margin-top: 3px; }
+  .q .qd { font-size: 12.5px; color: var(--gap-slate); margin-top: 3px; }
+  .q .items { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+  .item { border: 1.3px solid var(--gap-rule); padding: 8px 10px; background: #fff; }
+  .item .t { font-size: 14px; font-weight: 700; color: var(--gap-strong); line-height: 1.25; }
+  .item .d { font-size: 12px; color: var(--gap-slate); margin-top: 2px; }
+  .q.start { border-color: var(--green); background: var(--green-tint); } .q.start .qk { color: var(--green); }
+  .q.start .item { border-color: var(--green); }
+  .q.reach { border: 1.5px dashed var(--gap-blue); background: var(--blue-tint); } .q.reach .qk { color: var(--gap-blue); }
+  .q.reach .item { border-color: var(--gap-blue); border-style: dashed; }
+  .q.reuse { border-color: var(--gap-blue); } .q.reuse .items { grid-template-columns: repeat(4, 1fr); } .q.reuse .qk { color: var(--gap-blue); }
+  .q.avoid { border-color: var(--gap-rule); background: var(--gap-paper); } .q.avoid .qk { color: var(--gap-slate); }
+  .vlink { grid-column: 2; grid-row: 2; display: flex; align-items: center; justify-content: center; gap: 12px; }
+  .vlink .al { font-size: 12.5px; font-weight: 700; color: var(--gap-blue); line-height: 1.25; }
+  .vlink .bl { font-size: 11.5px; color: var(--gap-slate); }
+  .hlink { grid-column: 3; grid-row: 1; display: flex; align-items: center; justify-content: center; }
+  .crit { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .crit .box .k { color: var(--green); }
+</style>
+
+<div class="panel plain">
+  <div class="label">Where each problem sits — impact and complexity</div>
+  <div class="qm">
+    <div class="ylab">Impact →</div>
+
+    <div class="q start" style="grid-column:2; grid-row:1">
+      <div class="qk">Start here · basic, high impact</div>
+      <div class="qt">The first four use cases</div>
+      <div class="qd">Clear owner, rules that can be written down, results anyone can check.</div>
+      <div class="items">
+        <div class="item"><div class="t">Vacation-balance alerts</div><div class="d">People Ops · Lina</div></div>
+        <div class="item"><div class="t">GAP Awards logistics</div><div class="d">People Ops · Itzel</div></div>
+        <div class="item"><div class="t">Process knowledge assistant</div><div class="d">People Ops · whole team</div></div>
+        <div class="item"><div class="t">Promotions nominations</div><div class="d">Learning &amp; Development</div></div>
+      </div>
+    </div>
+
+    <div class="hlink">[[arrow|capabilities + techniques|bring within reach|]]</div>
+
+    <div class="q reach" style="grid-column:4; grid-row:1">
+      <div class="qk">Reached by combining what we build · complex, high impact</div>
+      <div class="qt">Complete business processes</div>
+      <div class="qd">Several agents and existing automations, people deciding at defined points.</div>
+      <div class="items">
+        <div class="item"><div class="t">The full promotion cycle</div><div class="d">from forecast to result</div></div>
+        <div class="item"><div class="t">The employee journey</div><div class="d">People Ops and L&amp;D as one flow</div></div>
+        <div class="item"><div class="t">Cross-department processes</div><div class="d">each team owns its steps</div></div>
+        <div class="item"><div class="t">Offerings for clients</div><div class="d">raised by L&amp;D in discovery</div></div>
+      </div>
+    </div>
+
+    <div class="vlink">
+      <svg width="16" height="58" viewBox="0 0 16 58"><line x1="8" y1="2" x2="8" y2="48" stroke="#006489" stroke-width="2"/><path d="M2 46 L8 56 L14 46 Z" fill="#006489"/></svg>
+      <div><div class="al">the same pieces, reused</div><div class="bl">configuration, not new engineering</div></div>
+    </div>
+
+    <div class="q reuse" style="grid-column:2; grid-row:3">
+      <div class="qk">Becomes configuration · basic, everyday</div>
+      <div class="qt">The next basic problems, almost free</div>
+      <div class="qd">Examples of the same patterns in any department.</div>
+      <div class="items">
+        <div class="item"><div class="t">Reminders and notices</div><div class="d">approved email</div></div>
+        <div class="item"><div class="t">Eligibility and compliance checks</div><div class="d">business rules</div></div>
+        <div class="item"><div class="t">Answers from a team's documents</div><div class="d">search with sources</div></div>
+        <div class="item"><div class="t">Reports from spreadsheets</div><div class="d">rules + drafting</div></div>
+      </div>
+    </div>
+
+    <div class="q avoid" style="grid-column:4; grid-row:3">
+      <div class="qk">Not a starting point · complex, low impact</div>
+      <div class="qt">Effort without a payoff</div>
+      <div class="qd">Problems that need many new pieces and save little time wait until the platform already has those pieces — or are left alone.</div>
+    </div>
+
+    <div class="xlab">Complexity →</div>
+  </div>
+</div>
+
+<div class="panel green">
+  <div class="label">The selection test — what makes a good first problem</div>
+  <div class="crit">
+    <div class="box green"><div class="k">1</div><div class="t">Frequent and repetitive</div><div class="d">Done by hand every week, cycle or quarter.</div></div>
+    <div class="box green"><div class="k">2</div><div class="t">A clear owner</div><div class="d">One person knows the right answer and checks it.</div></div>
+    <div class="box green"><div class="k">3</div><div class="t">Rules can be written</div><div class="d">The decision follows rules the owner can state.</div></div>
+    <div class="box green"><div class="k">4</div><div class="t">Easy to check</div><div class="d">The owner can tell at a glance if a result is right.</div></div>
+    <div class="box green"><div class="k">5</div><div class="t">People approve</div><div class="d">Nothing reaches an employee without a person's approval.</div></div>
+    <div class="box green"><div class="k">6</div><div class="t">Builds something reusable</div><div class="d">It needs a capability other teams will use too.</div></div>
+  </div>
+  <div class="note">All four first use cases pass all six tests, and each one needs at least one new capability that <b>every later use case reuses</b> (Exhibit 2).</div>
+</div>
+<div class="foot"><span>Agentic Delivery System · Vision</span><span>Examples in the lower and right quadrants are illustrative</span></div>

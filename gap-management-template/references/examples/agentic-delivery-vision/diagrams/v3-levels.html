@@ -1,0 +1,81 @@
+<div class="head">
+  <div><h1>Four levels from a single task to a complete process — people keep the decisions at every level</h1>
+  <div class="sub">Each level reuses everything built for the one before and adds only what is new. What changes is how much runs between decisions — not who makes them.</div></div>
+  <div class="meta"><img src="{{LOGO}}">Agentic Delivery System · Platform Engineering<br>Vision</div>
+</div>
+<style>
+  .stairs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; align-items: start; }
+  .step { border: 1.5px solid var(--gap-blue); background: #fff; }
+  .step .sh { background: var(--gap-navy); color: #fff; padding: 12px 14px; }
+  .step .sh .k { font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #5CE4FF; }
+  .step .sh .t { font-size: 18px; font-weight: 700; margin-top: 3px; }
+  .step .sr { padding: 9px 14px; border-top: 1px solid var(--gap-rule); }
+  .step .sr:first-of-type { border-top: none; }
+  .step .sr .h { font-size: 10.5px; font-weight: 700; letter-spacing: 1.1px; text-transform: uppercase; color: var(--gap-blue); }
+  .step .sr .v { font-size: 13px; color: var(--gap-strong); line-height: 1.42; margin-top: 2px; }
+  .step .sr.gate-row { background: var(--amber-tint); }
+  .step .sr.gate-row .h { color: var(--gap-amber-ink); }
+  .step.vision { border-style: dashed; }
+  .step.vision .sh { background: #fff; color: var(--gap-blue); border-bottom: 1.5px dashed var(--gap-blue); }
+  .step.vision .sh .k, .step.vision .sh .t { color: var(--gap-blue); }
+  .here { font-size: 12px; font-weight: 700; color: var(--gap-amber-ink); border-left: 3px solid var(--gap-amber); padding: 3px 0 3px 8px; margin-bottom: 8px; }
+  .here.next { color: var(--gap-blue); border-left-color: var(--gap-blue); }
+  .here.later { color: var(--gap-slate); border-left-color: var(--gap-light); }
+</style>
+
+<div class="panel plain">
+  <div class="label">The levels — what runs, where people decide, what each level adds</div>
+  <div class="stairs">
+    <div style="margin-top:105px">
+      <div class="here">The first use cases start here</div>
+      <div class="step">
+        <div class="sh"><div class="k">Level 1</div><div class="t">Single tasks</div></div>
+        <div class="sr"><div class="h">What runs</div><div class="v">One agent does one task when a person asks.</div></div>
+        <div class="sr gate-row"><div class="h">People decide</div><div class="v">A person approves every output before it leaves.</div></div>
+        <div class="sr"><div class="h">Adds</div><div class="v">Secure foundation, team spaces, the six business capabilities.</div></div>
+        <div class="sr"><div class="h">Example</div><div class="v">Vacation reminders drafted for Lina to approve.</div></div>
+      </div>
+    </div>
+    <div style="margin-top:70px">
+      <div class="here next">Next — the same agents, on their own</div>
+      <div class="step">
+        <div class="sh"><div class="k">Level 2</div><div class="t">Repeatable routines</div></div>
+        <div class="sr"><div class="h">What runs</div><div class="v">Agents run on a schedule or when a file arrives; new use cases are mostly configuration.</div></div>
+        <div class="sr gate-row"><div class="h">People decide</div><div class="v">At the decision point: one approval per batch, plus anything flagged for review.</div></div>
+        <div class="sr"><div class="h">Adds</div><div class="v">Automatic triggers for every agent; routines that take inputs.</div></div>
+        <div class="sr"><div class="h">Example</div><div class="v">The weekly vacation sweep runs by itself; Lina approves the batch.</div></div>
+      </div>
+    </div>
+    <div style="margin-top:35px">
+      <div class="here later">Vision</div>
+      <div class="step vision">
+        <div class="sh"><div class="k">Level 3</div><div class="t">Connected agents</div></div>
+        <div class="sr"><div class="h">What runs</div><div class="v">Agents hand work to each other, within and across departments.</div></div>
+        <div class="sr gate-row"><div class="h">People decide</div><div class="v">At the hand-offs that matter, from one place that lists every pending decision.</div></div>
+        <div class="sr"><div class="h">Adds</div><div class="v">Shared agents between departments, a shared employee directory, results that start the next step.</div></div>
+        <div class="sr"><div class="h">Example</div><div class="v">A DM submits the nomination form; the Promotions agent prepares the next step.</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="here later">Vision</div>
+      <div class="step vision">
+        <div class="sh"><div class="k">Level 4</div><div class="t">End-to-end processes</div></div>
+        <div class="sr"><div class="h">What runs</div><div class="v">A whole business process, across agents and the automations teams already have.</div></div>
+        <div class="sr gate-row"><div class="h">People decide</div><div class="v">At defined points only; every run can be followed from start to finish.</div></div>
+        <div class="sr"><div class="h">Adds</div><div class="v">Process definitions, links to existing automations, end-to-end tracking.</div></div>
+        <div class="sr"><div class="h">Example</div><div class="v">The full promotion cycle, from the HR forecast to the result.</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="panel amber">
+  <div class="label">Constant at every level</div>
+  <div class="row gap-16">
+    <div class="box grow amber"><div class="t">People decide</div><div class="d">Owners write the rules and approve what reaches employees. No decision about a person is the AI's.</div></div>
+    <div class="box grow amber"><div class="t">Rules, not guesses</div><div class="d">Decisions come from versioned rules; the AI explains them and cannot change them.</div></div>
+    <div class="box grow amber"><div class="t">Minimum data</div><div class="d">Each department keeps its data; only agreed results cross between teams.</div></div>
+    <div class="box grow amber"><div class="t">Traceable and stoppable</div><div class="d">Every step is recorded; any routine or process can be switched off at once.</div></div>
+  </div>
+</div>
+<div class="foot"><span>Agentic Delivery System · Vision</span><span>Levels describe capability, not a schedule</span></div>

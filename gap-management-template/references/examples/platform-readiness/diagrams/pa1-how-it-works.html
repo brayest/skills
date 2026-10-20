@@ -1,0 +1,53 @@
+<div class="head">
+  <div><h1>Agentic Delivery System — how it works, and what must be ready before employee data</h1>
+  <div class="sub">People ask, agents prepare, people approve. The core of that loop works today. What is missing is the protection and the business capabilities a department needs before real employee data goes in.</div></div>
+  <div class="meta"><img src="{{LOGO}}">Agentic Delivery System · Platform Engineering<br>Readiness specification</div>
+</div>
+
+<div class="panel green">
+  <div class="label">How it works today — people ask, agents prepare, people approve</div>
+  <div class="row center">
+    <div class="box" style="width:200px"><div class="t">Employee</div><div class="d">Asks in plain language in the chat; uploads a file if needed.</div></div>
+    [[arrow|asks|chat|short]]
+    <div class="box blue" style="width:215px"><div class="t">Team manager agent</div><div class="d">Understands the request and hands it to the right specialist.</div></div>
+    [[arrow|delegates||short]]
+    <div class="box blue" style="width:215px"><div class="t">Specialist agents</div><div class="d">Each does one job well, with its own private folder and memory.</div></div>
+    [[arrow|drafts||short amber]]
+    <div class="gate" style="width:170px"><div class="t">Review panel</div><div class="d">A person edits, approves or rejects every draft.</div></div>
+    [[arrow|approved||short green]]
+    <div class="box green" style="width:170px"><div class="t">Company systems</div><div class="d">Azure DevOps today. Email and Google Drive next.</div></div>
+  </div>
+  <div class="note">New agents, their instructions and their routines are <b>configuration, not software releases</b> — an administrator approves a new agent in minutes; nothing is deployed.</div>
+  <div class="note muted">Every change to an agent is approved by an administrator before it takes effect. Each agent can only see its own files. Agent actions are recorded in an activity log.</div>
+</div>
+
+<div class="panel amber">
+  <div class="label">What must be ready before employee data — status from the engineering review</div>
+  <div class="row gap-16">
+    <div class="col grow">
+      <div class="sublabel">1 · Secure foundation</div>
+      <div class="box"><div class="t">Team-level permissions on admin functions</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Each component holds only the access it needs</div><span class="chip partial">partial</span></div>
+      <div class="box"><div class="t">Backups, deletion protection, central logs</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Network guardrails between components</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Move off an AI model the vendor is retiring</div><span class="chip partial">partial</span></div>
+    </div>
+    <div class="col grow">
+      <div class="sublabel">2 · Private team spaces</div>
+      <div class="box"><div class="t">A separate, private space per department</div><span class="chip partial">only the default team works</span></div>
+      <div class="box"><div class="t">Give one person access to one agent</div><span class="chip partial">chat only</span></div>
+      <div class="box"><div class="t">Department administrators manage their own members</div><span class="chip missing">missing</span></div>
+      <div class="box dashed"><div class="t">Agents as configuration, human approval, per-agent folders</div><span class="chip ok">works today</span></div>
+    </div>
+    <div class="col grow">
+      <div class="sublabel">3 · Business capabilities</div>
+      <div class="box"><div class="t">Send email — only after a person approves it</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Exact, business-approved rules over spreadsheets</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Sensitive-data mode for HR files</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Read Google Drive and Sheets, link back to the source</div><span class="chip missing">missing</span></div>
+      <div class="box"><div class="t">Run on a schedule or when a file arrives</div><span class="chip partial">schedule only</span></div>
+    </div>
+  </div>
+  <div class="note">No incident has occurred: the platform is reachable only by GAP employees who have been explicitly admitted. These items are about being ready for employee data, not about an active problem.</div>
+</div>
+<div class="foot"><span>Agentic Delivery System readiness · Specification</span><span>Status reflects the engineering review of the code</span></div>

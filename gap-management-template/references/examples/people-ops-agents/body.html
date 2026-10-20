@@ -1,0 +1,153 @@
+<h1 class="section"><span class="num">1</span>Overview</h1>
+
+<div class="summary">
+  <p class="lead">Three AI agents for the People Ops team take over the repetitive part of three processes — <strong>vacation-balance follow-up</strong>, <strong>GAP Awards logistics</strong> and <strong>finding process documents</strong> — while every message, decision and document that reaches an employee is still approved by a person on the team.</p>
+  <p class="lead" style="margin-bottom:0">The agents run on the Agentic Delivery System, GAP's internal agent platform. They are built and tuned with test data first; real employee data is used only once the platform's security and privacy controls are in place and HR and Legal have signed off.</p>
+</div>
+
+<div class="stats">
+  <div class="stat"><span class="n">&lt; 15 min</span><span class="l">per week for Lina to review and send vacation reminders, instead of a person-by-person review (target)</span></div>
+  <div class="stat amber"><span class="n">10+ h → &lt; 3 h</span><span class="l">of Itzel's time per awards cycle on GAP Awards logistics (target)</span></div>
+  <div class="stat"><span class="n">Seconds</span><span class="l">to find the right process document, with a link to the source</span></div>
+  <div class="stat"><span class="n">0</span><span class="l">emails or documents sent without a person's approval</span></div>
+</div>
+
+<h2>In this document</h2>
+<ul>
+  <li><strong>What we heard</strong> from Itzel and Lina (section 2).</li>
+  <li><strong>The three agents</strong> — inputs, rules, outputs, what stays with people (section 3).</li>
+  <li><strong>Privacy and trust</strong> (section 4) and <strong>how the agents are built with the team</strong> (section 5).</li>
+  <li><strong>Conditions for real data</strong>, success measures and risks (section 6).</li>
+  <li><strong>Dependencies</strong> (section 7).</li>
+</ul>
+<p class="muted small">Exhibits 1–3 on the next pages summarize the specification in three pictures. The platform work these agents depend on is described in the companion document <em>Agentic Delivery System — Platform Readiness Specification</em>.</p>
+
+<div class="figure landscape"><img src="diagrams/pb1-three-agents.png" alt="Three agents, one pattern"><div class="caption"><b>Exhibit 1.</b> The three agents and the pattern they share (sections 2–3).</div></div>
+<div class="figure landscape"><img src="diagrams/pb2-privacy.png" alt="Who sees what"><div class="caption"><b>Exhibit 2.</b> Who sees what, and how sensitive files are handled (section 4).</div></div>
+<div class="figure landscape"><img src="diagrams/pb3-specs.png" alt="The three agents at a glance"><div class="caption"><b>Exhibit 3.</b> What each agent uses, decides and produces (section 3).</div></div>
+
+<h1 class="section"><span class="num">2</span>What we heard</h1>
+<p>In a discovery interview, Itzel and Lina walked us through where their time goes. Onboarding itself is already automated with n8n and works well, so it is not part of this specification. Three other processes stood out:</p>
+<div class="cards">
+  <div class="card"><div class="tag">Lina · weekly</div><h3>Vacation follow-up for remote staff</h3><p>Lina's top pain. She reviews vacation data from DataBasics person by person, compares it with her own tracker because the two don't always match, and writes reminder emails one at a time to people who have too many days left or are close to their work anniversary.</p></div>
+  <div class="card"><div class="tag">Itzel · each awards cycle</div><h3>GAP Awards logistics</h3><p>Collecting nominations is automated, but anonymizing each nomination for the jury, identifying winners, preparing certificates and sending emails to winners and nominees is manual — more than 10 hours per cycle, depending on the number of nominees.</p></div>
+  <div class="card"><div class="tag">Whole team · daily</div><h3>Finding process documents</h3><p>Each process is documented differently and stored across Shared Drives. Without the exact link, a document is hard to find; meetings stall while several people search for the same file.</p></div>
+</div>
+
+<h1 class="section"><span class="num">3</span>The three agents</h1>
+<p>All three follow the same pattern (Exhibit 1): <strong>information arrives, the agent prepares, the owner approves the exact result, and only then does it go out</strong> — with a record of who approved what. Exhibit 3 summarizes the specification of each agent.</p>
+
+<h2>Vacation Compliance — owner: Lina</h2>
+<table class="gap">
+  <tbody>
+    <tr><td style="width:24%"><strong>Starts from</strong></td><td>The DataBasics vacation export and Lina's remote-staff tracker.</td></tr>
+    <tr><td><strong>What it does</strong></td><td>Each week it finds everyone who is over the vacation limit for their country or close to their work anniversary with days left, flags data that doesn't match between the two sources, and drafts one reminder email per person.</td></tr>
+    <tr><td><strong>Rules it applies</strong></td><td>Vacation limit per country, how far ahead of the anniversary to remind, who is copied, and how often a person can be reminded. Lina owns these rules; the agent cannot change them.</td></tr>
+    <tr><td><strong>What stays with people</strong></td><td>Lina reviews every email before it is sent; data mismatches go to her for correction in DataBasics.</td></tr>
+    <tr><td><strong>Safeguards</strong></td><td>Emails go only to company addresses, are built from the data (the AI does not choose recipients), and nobody receives the same reminder twice in a month.</td></tr>
+  </tbody>
+</table>
+
+<h2>GAP Awards — owner: Itzel</h2>
+<table class="gap">
+  <tbody>
+    <tr><td style="width:24%"><strong>Starts from</strong></td><td>The nominations form responses, the jury votes, and a reduced staff directory prepared by HR.</td></tr>
+    <tr><td><strong>What it does</strong></td><td>Works in stages, each approved by Itzel: checks the nominations; rewrites each one without names or identifying details (teams, clients, projects, places) for the jury; builds the jury packet; tallies the votes; produces a certificate for each winner; and drafts the emails to winners (with their certificate and the real nomination text) and to nominees.</td></tr>
+    <tr><td><strong>Rules it applies</strong></td><td>Award categories, anonymization rules, and the voting method and tie rule — owned by Itzel.</td></tr>
+    <tr><td><strong>What stays with people</strong></td><td>The jury decides the winners; ties go to Itzel. Itzel approves every anonymized text, the packet, the results and every email. The existing metrics automation stays as it is.</td></tr>
+    <tr><td><strong>Safeguards</strong></td><td>The jury never has access to the platform and never sees names. The staff directory is reduced to the few columns needed before the agent sees it; salary and similar fields are never loaded. Certificates are produced from a template recreated from Itzel's current Canva design, so no new Canva subscription is needed.</td></tr>
+  </tbody>
+</table>
+
+<h2>Process Librarian — owner: Itzel, used by the whole team</h2>
+<table class="gap">
+  <tbody>
+    <tr><td style="width:24%"><strong>Starts from</strong></td><td>Process documents in one People Ops Shared Drive folder.</td></tr>
+    <tr><td><strong>What it does</strong></td><td>Brings each process document into one standard format (purpose, when it applies, who is responsible, steps, templates and links), lists what each document is missing, and answers the team's questions in Spanish with a short answer and a link to the source document. It also lists documents that haven't been reviewed recently.</td></tr>
+    <tr><td><strong>Rules it applies</strong></td><td>The standard process template and the list of areas and owners — owned by Itzel.</td></tr>
+    <tr><td><strong>What stays with people</strong></td><td>Itzel approves each standardized page before it is published; process owners keep their documents. The agent never invents steps; gaps become questions for the owner.</td></tr>
+    <tr><td><strong>Safeguards</strong></td><td>Works only with process documents — no personal data — and reads only the one Shared Drive folder it is given.</td></tr>
+  </tbody>
+</table>
+
+<h1 class="section"><span class="num">4</span>Privacy and trust</h1>
+<p>Two of the three agents handle employee data, so privacy is designed in rather than added later (Exhibit 2):</p>
+<ul>
+  <li><strong>A private space.</strong> People Ops gets its own space on the platform. Other GAP teams cannot see its agents, files or conversations. The wider People team can use the Process Librarian and nothing else.</li>
+  <li><strong>Only what is needed.</strong> When an export is uploaded, only the approved columns are kept; salary, ID numbers and anything else are dropped and the original file is deleted. Sensitive data is never searchable, never in shared backups, and deleted after a set period.</li>
+  <li><strong>People approve everything that leaves.</strong> Emails are built from the data and an approved template; Lina or Itzel sees the exact email before it is sent. While an agent is being tested, every email goes to its owner only.</li>
+  <li><strong>Rules, not AI judgment.</strong> Who is due a vacation reminder is decided by rules Lina approves; who wins an award is decided by the jury. The AI prepares and explains.</li>
+  <li><strong>Legal review first.</strong> Employees are located in several countries with different privacy laws (for example Colombia and Costa Rica). HR and Legal sign a one-page data-handling record for each sensitive agent before any real data is used.</li>
+</ul>
+
+<h1 class="section"><span class="num">5</span>How we build it with the team</h1>
+<p>Agents on the Agentic Delivery System are set up through conversation rather than traditional software development. That makes it practical to shape them together with the people who know the process:</p>
+<table class="gap">
+  <thead><tr><th class="nowrap">Step</th><th>What happens</th><th style="width:24%">Owner's role</th></tr></thead>
+  <tbody>
+    <tr><td><strong>1 · Describe</strong></td><td>We describe the agent's job, inputs, outputs and boundaries; the platform drafts the agent's instructions, which an administrator approves.</td><td>Explain the process and the rules.</td></tr>
+    <tr><td><strong>2 · Teach</strong></td><td>We give the agent the reference material: vacation limits per country, award categories and anonymization rules, the standard document template.</td><td>Confirm the rules in writing.</td></tr>
+    <tr><td><strong>3 · Try</strong></td><td>The owner uploads a test file and asks the agent to run; drafts appear in a review panel.</td><td>Review the drafts together with us.</td></tr>
+    <tr><td><strong>4 · Correct</strong></td><td>The owner edits or rejects drafts with a reason. The agent reads every correction; repeated corrections become permanent instructions after an administrator approves them.</td><td>About one to two hours a week while the agent is tuned.</td></tr>
+    <tr><td><strong>5 · Sign off</strong></td><td>An agent is ready when it completes three consecutive runs with no factual corrections and the owner signs off.</td><td>Sign off.</td></tr>
+  </tbody>
+</table>
+
+<h1 class="section"><span class="num">6</span>Conditions for real data</h1>
+<p>The agents use test data until every condition below is met. Emails then go to the owner first, then to a small named group, then to everyone.</p>
+<table class="gap">
+  <tbody>
+    <tr><td style="width:6%"><strong>1</strong></td><td>The platform's real-data prerequisites are met (secure foundation, People Ops private space, sensitive-data mode) — see the <em>Agentic Delivery System — Platform Readiness Specification</em>.</td></tr>
+    <tr><td><strong>2</strong></td><td>HR and Legal have signed the data-handling record for the agent.</td></tr>
+    <tr><td><strong>3</strong></td><td>The owner has confirmed the agent's rules in writing and signed off after three clean test runs.</td></tr>
+  </tbody>
+</table>
+
+<h2>How we will measure success</h2>
+<table class="gap">
+  <thead><tr><th style="width:26%">Agent</th><th>Measure</th><th style="width:22%">Target</th></tr></thead>
+  <tbody>
+    <tr><td>Vacation Compliance</td><td>Lina's time per week to review and send reminders</td><td>Under 15 minutes</td></tr>
+    <tr><td>Vacation Compliance</td><td>People missed or wrongly included vs. Lina's own review, over three runs</td><td>None</td></tr>
+    <tr><td>GAP Awards</td><td>Itzel's hours per awards cycle</td><td>From 10+ to under 3</td></tr>
+    <tr><td>GAP Awards</td><td>Identifying details left in texts the jury sees</td><td>None</td></tr>
+    <tr><td>Process Librarian</td><td>The team's 30 most common questions answered with the right document</td><td>9 out of 10 or better</td></tr>
+  </tbody>
+</table>
+
+<h2>Risks and how we manage them</h2>
+<table class="gap">
+  <thead><tr><th style="width:30%">Risk</th><th>How we manage it</th></tr></thead>
+  <tbody>
+    <tr><td>Vacation limits or rules are misunderstood</td><td>Lina confirms every rule in writing; rules are versioned and changes need approval.</td></tr>
+    <tr><td>An anonymized text still identifies someone</td><td>Automatic check for names and known details, plus Itzel's review of every text, tested on a set of tricky examples before the first real cycle.</td></tr>
+    <tr><td>An email goes to the wrong person</td><td>Recipients come from the data, only company addresses are allowed, and during testing every email goes to the owner first.</td></tr>
+    <tr><td>Owners have less time than planned</td><td>One agent at a time if needed, starting with the Process Librarian, which needs the least of their time.</td></tr>
+    <tr><td>Platform prerequisites are not yet met</td><td>The agents keep working on test data; real data waits — we do not shortcut the conditions.</td></tr>
+  </tbody>
+</table>
+
+<h1 class="section"><span class="num">7</span>Dependencies</h1>
+<p>What the three agents rely on from outside the engineering team.</p>
+<table class="gap">
+  <thead><tr><th style="width:30%">Dependency</th><th style="width:22%">Provided by</th><th>Why it is needed</th></tr></thead>
+  <tbody>
+    <tr><td>People Ops sender mailbox</td><td>IT / Workspace admin</td><td>Vacation reminders and award emails leave from a team address once the owner approves them.</td></tr>
+    <tr><td>Read access to the process documents folder</td><td>IT / Workspace admin</td><td>The Process Librarian reads only this folder.</td></tr>
+    <tr><td>Reduced directory export for each awards cycle</td><td>HR (Ady Gómez)</td><td>Only name, work email, country and team — enough to check nominations and remove identifying details.</td></tr>
+    <tr><td>Data-handling records</td><td>HR + Legal</td><td>One page each for Vacation Compliance and GAP Awards, reviewed for each country where employees are located; required before real data is used.</td></tr>
+    <tr><td>Business rules, confirmed in writing</td><td>Lina · Itzel</td><td>Vacation limits per country, reminder timing, who is copied and how often a person can be reminded; award categories, voting method and anonymization rules.</td></tr>
+    <tr><td>Owners' time while the agents are tuned</td><td>People Ops</td><td>About one to two hours a week from Lina and Itzel to review drafts and correct the agents.</td></tr>
+  </tbody>
+</table>
+
+<h2>Appendix — terms used</h2>
+<p class="muted small">Detailed implementation plans: Onboarding/Plans (chat playbook, team setup, and one plan per agent). Platform prerequisites: Agentic Delivery System — Platform Readiness Specification.</p>
+<dl class="glossary" style="columns:2; column-gap:8mm">
+  <dt>Agent</dt><dd>An AI assistant set up for one job, with its own instructions, files and memory.</dd>
+  <dt>Review panel</dt><dd>The screen where the owner edits, approves or rejects what an agent prepared.</dd>
+  <dt>Business rules</dt><dd>Conditions written and approved by the owner (for example, vacation limits per country). The agent applies them; it cannot change them.</dd>
+  <dt>Private space</dt><dd>The People Ops area of the platform; other teams cannot see it.</dd>
+  <dt>Real-data prerequisites</dt><dd>The platform controls and sign-offs that must be in place before real employee data is used.</dd>
+  <dt>Sandbox mode</dt><dd>Emails are produced but delivered only to the owner, for testing.</dd>
+</dl>

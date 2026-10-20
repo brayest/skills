@@ -1,0 +1,82 @@
+<div class="head">
+  <div><h1>The same agents, connected — team spaces and shared access turn single agents into a complete process</h1>
+  <div class="sub">Top: each department owns a private space and can offer an agent to another department. Bottom: the promotion cycle L&amp;D described in discovery, built from today's first use case, the automation L&amp;D already runs, and later steps.</div></div>
+  <div class="meta"><img src="{{LOGO}}">Agentic Delivery System · Platform Engineering<br>Vision</div>
+</div>
+<style>
+  .space { border: 1.5px solid var(--gap-blue); background: #fff; flex: 1; display: flex; flex-direction: column; }
+  .space .sh { background: var(--gap-navy); color: #fff; padding: 10px 14px; }
+  .space .sh .k { font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #5CE4FF; }
+  .space .sh .t { font-size: 16px; font-weight: 700; margin-top: 2px; }
+  .space .sh .d { font-size: 12px; color: var(--gap-light); margin-top: 2px; }
+  .space .ag { display: flex; flex-direction: column; gap: 7px; padding: 10px 12px 12px; }
+  .space .ag .box { padding: 7px 10px; } .space .ag .box .t { font-size: 13.5px; } .space .ag .box .d { font-size: 11.5px; margin-top: 1px; }
+  .space.next { border-style: dashed; } .space.next .sh { background: #fff; color: var(--gap-blue); border-bottom: 1.5px dashed var(--gap-blue); }
+  .space.next .sh .k, .space.next .sh .t { color: var(--gap-blue); } .space.next .sh .d { color: var(--gap-slate); }
+  .box.shared { border: 2px solid #C98A00; background: var(--amber-tint); }
+  .box.shared .t { color: var(--gap-amber-ink); }
+  .arrow.xs { width: 46px; padding: 0 3px; }
+  .flow .box { width: 168px; padding: 10px 11px; } .flow .box .t { font-size: 14px; } .flow .box .d { font-size: 12px; }
+  .flow .gate { width: 132px; }
+</style>
+
+<div class="panel">
+  <div class="label">Departments in their own spaces — sharing agents on purpose</div>
+  <div class="row">
+    <div class="space">
+      <div class="sh"><div class="k">Private space</div><div class="t">People Ops</div><div class="d">Team manager + specialist agents</div></div>
+      <div class="ag">
+        <div class="box"><div class="t">Vacation Compliance</div><div class="d">weekly sweep, approved reminders</div></div>
+        <div class="box"><div class="t">GAP Awards</div><div class="d">each awards cycle, stage by stage</div></div>
+        <div class="box shared"><div class="t">Process Librarian · shared</div><div class="d">answers anyone given access</div></div>
+        <div class="box shared"><div class="t">Employee directory · shared</div><div class="d">reduced, owned by People Ops</div></div>
+      </div>
+    </div>
+    [[arrow|shared on purpose|only the agreed result crosses|long amber]]
+    <div class="space">
+      <div class="sh"><div class="k">Private space</div><div class="t">Learning &amp; Development</div><div class="d">Team manager + specialist agents</div></div>
+      <div class="ag">
+        <div class="box"><div class="t">Promotions</div><div class="d">eligibility and DM nominations</div></div>
+        <div class="box dashed"><div class="t">Interviewer shortlist</div><div class="d">later step of the cycle</div></div>
+        <div class="box dashed"><div class="t">Reminders and scheduling</div><div class="d">later steps of the cycle</div></div>
+      </div>
+    </div>
+    <div style="width:16px"></div>
+    <div class="space">
+      <div class="sh"><div class="k">Private space</div><div class="t">Engineering</div><div class="d">Team manager + specialist agents</div></div>
+      <div class="ag">
+        <div class="box"><div class="t">Ticket drafting</div><div class="d">Azure DevOps, supported today</div></div>
+        <div class="box dashed"><div class="t">Test-case drafting</div><div class="d">same pattern</div></div>
+      </div>
+    </div>
+    <div style="width:16px"></div>
+    <div class="space next">
+      <div class="sh"><div class="k">Same pattern</div><div class="t">Next departments</div><div class="d">Their own space and agents</div></div>
+      <div class="ag">
+        <div class="box dashed"><div class="t">Reuse the capabilities</div><div class="d">email, rules, documents, triggers</div></div>
+        <div class="box dashed"><div class="t">Use shared agents</div><div class="d">directory, process answers</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="note">Each department controls its own agents, files and members. The access model built now for privacy is the same one that later lets <b>one department's agent do a step for another</b> — without anyone seeing more than they should.</div>
+</div>
+
+<div class="panel green">
+  <div class="label">One process end to end — the promotion cycle</div>
+  <div class="row center flow">
+    <div class="box blue"><div class="t">Forecast and eligibility</div><div class="d">Rules check each person in the HR forecast.</div><span class="chip ok">first use case</span></div>
+    [[arrow|||xs amber]]
+    <div class="gate"><div class="t">L&amp;D approves</div><div class="d">the exact nomination emails</div></div>
+    [[arrow|||xs green]]
+    <div class="box"><div class="t">DM nomination form</div><div class="d">The existing form flow keeps working.</div><span class="chip blue">existing flow</span></div>
+    [[arrow|||xs]]
+    <div class="box dashed"><div class="t">Reminders and next steps</div><div class="d">Only DMs whose form has not arrived.</div><span class="chip partial">later</span></div>
+    [[arrow|||xs amber]]
+    <div class="gate"><div class="t">L&amp;D chooses</div><div class="d">interviewers from a shortlist</div></div>
+    [[arrow|||xs]]
+    <div class="box dashed"><div class="t">Interviews and result</div><div class="d">People interview; agents prepare folders and feedback drafts.</div><span class="chip partial">later</span></div>
+  </div>
+  <div class="note">L&amp;D's target from discovery: once a person meets every requirement, <b>one action starts the chain and keeps the deadlines</b>; people step in for the interviews. The first use case builds the first two steps; the rest reuse the same capabilities.</div>
+  <div class="note muted">The employee journey extends the same idea across departments: onboarding (already automated by People Ops), vacation, recognition and promotions — each department owning its steps and its data.</div>
+</div>
+<div class="foot"><span>Agentic Delivery System · Vision</span><span>Later steps are illustrative; each follows the same selection test</span></div>

@@ -1,0 +1,63 @@
+<div class="head">
+  <div><h1>Three agents, one pattern — agents prepare, people decide</h1>
+  <div class="sub">Each agent takes over the repetitive part of one People Ops process. Nothing reaches an employee, the jury or a document library until the process owner approves the exact result.</div></div>
+  <div class="meta"><img src="{{LOGO}}">People Ops · Agentic Delivery System<br>Specification</div>
+</div>
+<style>
+  .ag { display:grid; grid-template-columns: 215px 1fr 64px 1.35fr 64px 150px 64px 1fr; align-items: stretch; margin-bottom: 14px; }
+  .ag .arrow { width:auto; }
+  .ag .owner { background:#03203A; color:#fff; padding:13px 16px; }
+  .ag .owner .t { font-size:16px; font-weight:700; } .ag .owner .d { font-size:12.5px; color:#A5CAD6; margin-top:4px; line-height:1.4; }
+  .ag .owner .k { font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; color:#5CE4FF; margin-bottom:4px; }
+  .hdr { display:grid; grid-template-columns: 215px 1fr 64px 1.35fr 64px 150px 64px 1fr; margin-bottom:8px; }
+  .hdr div { font-size:11px; font-weight:700; letter-spacing:1.3px; text-transform:uppercase; color:#006489; padding-left:2px; }
+</style>
+<div class="panel green">
+  <div class="label">The pattern every agent follows</div>
+  <div class="row center">
+    <div class="box" style="width:205px"><div class="t">Information arrives</div><div class="d">An export, a form, a document.</div></div>
+    [[arrow|||short]]
+    <div class="box blue" style="width:250px"><div class="t">The agent prepares</div><div class="d">Checks, applies approved rules, drafts, explains what it found.</div></div>
+    [[arrow|||short amber]]
+    <div class="gate" style="width:210px"><div class="t">The owner approves</div><div class="d">Sees the exact email or document; edits, rejects or approves.</div></div>
+    [[arrow|||short green]]
+    <div class="box green" style="width:200px"><div class="t">It goes out</div><div class="d">Email, PDF or answer — only what was approved.</div></div>
+    [[arrow|||short gray]]
+    <div class="box" style="width:180px"><div class="t">It is recorded</div><div class="d">Who approved what, and when.</div></div>
+  </div>
+</div>
+<div class="panel">
+  <div class="label">The three agents</div>
+  <div class="hdr"><div>Agent · owner</div><div>Starts from</div><div></div><div>What the agent does</div><div></div><div>Who approves</div><div></div><div>Result</div></div>
+  <div class="ag">
+    <div class="owner"><div class="k">Weekly</div><div class="t">Vacation Compliance</div><div class="d">Owner: Lina</div></div>
+    <div class="box"><div class="t">DataBasics export</div><div class="d">plus Lina's remote-staff tracker</div></div>
+    [[arrow|||short]]
+    <div class="box blue"><div class="t">Finds who is over the limit or close to their anniversary</div><div class="d">Applies the approved rules per country · flags data that doesn't match · drafts one reminder per person</div></div>
+    [[arrow|||short amber]]
+    <div class="gate"><div class="t">Lina</div><div class="d">reviews each email</div></div>
+    [[arrow|||short green]]
+    <div class="box green"><div class="t">Reminders sent</div><div class="d">from the People Ops mailbox · never twice in a month</div></div>
+  </div>
+  <div class="ag">
+    <div class="owner"><div class="k">Each quarter</div><div class="t">GAP Awards</div><div class="d">Owner: Itzel</div></div>
+    <div class="box"><div class="t">Nominations and votes</div><div class="d">plus a directory export with only the needed columns</div></div>
+    [[arrow|||short]]
+    <div class="box blue"><div class="t">Runs the logistics stage by stage</div><div class="d">Removes names and identifying details for the jury · builds the jury packet · tallies votes · makes certificates · drafts emails</div></div>
+    [[arrow|||short amber]]
+    <div class="gate"><div class="t">Itzel</div><div class="d">approves each stage</div></div>
+    [[arrow|||short green]]
+    <div class="box green"><div class="t">Jury sees no names</div><div class="d">winners get their certificate; nominees get their nomination</div></div>
+  </div>
+  <div class="ag" style="margin-bottom:0">
+    <div class="owner"><div class="k">On demand</div><div class="t">Process Librarian</div><div class="d">Owner: Itzel · used by the whole team</div></div>
+    <div class="box"><div class="t">Process documents</div><div class="d">in the team's Shared Drive</div></div>
+    [[arrow|||short]]
+    <div class="box blue"><div class="t">Brings every process into one standard format</div><div class="d">Lists what each document is missing · answers questions with a link to the source</div></div>
+    [[arrow|||short amber]]
+    <div class="gate"><div class="t">Itzel</div><div class="d">approves each standard page</div></div>
+    [[arrow|||short green]]
+    <div class="box green"><div class="t">Found in seconds</div><div class="d">anyone on the team asks and gets the right document</div></div>
+  </div>
+</div>
+<div class="foot"><span>People Ops AI agents · Specification</span><span>Onboarding itself is already automated (n8n) and stays as it is</span></div>

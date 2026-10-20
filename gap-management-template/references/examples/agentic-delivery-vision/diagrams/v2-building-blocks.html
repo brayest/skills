@@ -1,0 +1,88 @@
+<div class="head">
+  <div><h1>Every layer builds on the one below — what runs today, what the improvements add, where it leads</h1>
+  <div class="sub">Read from the bottom up. The core works today; the foundation and capabilities are being built for the first use cases; the top two layers are the vision, and they reuse everything beneath them.</div></div>
+  <div class="meta"><img src="{{LOGO}}">Agentic Delivery System · Platform Engineering<br>Vision</div>
+</div>
+<style>
+  .layer { display: grid; grid-template-columns: 236px 1fr; margin-bottom: 10px; }
+  .layer .lh { background: var(--gap-navy); color: #fff; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; }
+  .layer .lh .k { font-size: 10.5px; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; color: #5CE4FF; }
+  .layer .lh .t { font-size: 17px; font-weight: 700; margin-top: 3px; line-height: 1.2; }
+  .layer .lh .chip { align-self: flex-start; }
+  .layer .lb { display: flex; gap: 10px; padding: 10px 12px; border: 1.5px solid var(--gap-blue); border-left: none; background: var(--blue-tint); }
+  .layer .lb .box { flex: 1; padding: 9px 12px; }
+  .layer .lb .box .t { font-size: 14.5px; }
+  .layer .lb .box .d { font-size: 12px; margin-top: 3px; }
+  .layer.vision .lh { background: #fff; color: var(--gap-blue); border: 1.5px dashed var(--gap-blue); }
+  .layer.vision .lh .k { color: var(--gap-blue); } .layer.vision .lh .t { color: var(--gap-blue); }
+  .layer.vision .lb { border: 1.5px dashed var(--gap-blue); border-left: none; background: #fff; }
+  .layer.vision .lb .box { border-style: dashed; border-color: var(--gap-blue); }
+  .layer.today .lh { background: var(--green); } .layer.today .lh .k { color: #DFF3EA; }
+  .layer.today .lb { border-color: var(--green); background: var(--green-tint); }
+  .box.hinge { border: 2px solid #C98A00; background: var(--amber-tint); }
+  .box.hinge .k { color: var(--gap-amber-ink); }
+</style>
+
+<div class="layer vision">
+  <div class="lh"><div class="k">Layer 5 · vision</div><div class="t">End-to-end processes</div></div>
+  <div class="lb">
+    <div class="box"><div class="t">The full promotion cycle</div><div class="d">From the HR forecast to the result, with L&amp;D deciding at each gate.</div></div>
+    <div class="box"><div class="t">The employee journey</div><div class="d">People Ops and L&amp;D steps joined up, each team owning its part.</div></div>
+    <div class="box"><div class="t">Processes across departments</div><div class="d">Any department's process, built from the same pieces.</div></div>
+  </div>
+</div>
+
+<div class="layer vision">
+  <div class="lh"><div class="k">Layer 4 · vision</div><div class="t">Connected agents</div></div>
+  <div class="lb">
+    <div class="box"><div class="t">Agents hand work to each other</div><div class="d">Within a department and across departments.</div></div>
+    <div class="box"><div class="t">Departments share agents on purpose</div><div class="d">Only the agreed result crosses.</div></div>
+    <div class="box"><div class="t">One result starts the next step</div><div class="d">A form arrives, an email is sent — the process moves on.</div></div>
+    <div class="box"><div class="t">One place for every decision</div><div class="d">People see what waits for them, across agents.</div></div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lh"><div class="k">Layer 3 · being built</div><div class="t">First use cases</div></div>
+  <div class="lb">
+    <div class="box blue"><div class="t">Vacation-balance alerts</div><div class="d">People Ops</div></div>
+    <div class="box blue"><div class="t">GAP Awards logistics</div><div class="d">People Ops</div></div>
+    <div class="box blue"><div class="t">Process knowledge assistant</div><div class="d">People Ops</div></div>
+    <div class="box blue"><div class="t">Promotions nominations</div><div class="d">Learning &amp; Development</div></div>
+    <div class="box green"><div class="t">Engineering tickets</div><div class="d">Azure DevOps · supported today</div></div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lh"><div class="k">Layer 2 · being built</div><div class="t">Business capabilities</div></div>
+  <div class="lb">
+    <div class="box"><div class="t">Approved email</div><div class="d">Sent only after a person approves.</div></div>
+    <div class="box"><div class="t">Business rules</div><div class="d">Exact, versioned, owner-approved.</div></div>
+    <div class="box"><div class="t">Sensitive-data mode</div><div class="d">Only the columns a task needs.</div></div>
+    <div class="box"><div class="t">Google Drive &amp; Sheets</div><div class="d">Answers link to the source.</div></div>
+    <div class="box"><div class="t">Automatic triggers</div><div class="d">On a schedule or a new file.</div></div>
+    <div class="box"><div class="t">Spanish search</div><div class="d">Accurate answers in Spanish.</div></div>
+  </div>
+</div>
+
+<div class="layer">
+  <div class="lh"><div class="k">Layer 1 · being built</div><div class="t">Foundation</div></div>
+  <div class="lb">
+    <div class="box"><div class="t">Secure foundation</div><div class="d">Team-level permissions, minimal access per component, backups and logs.</div></div>
+    <div class="box hinge"><div class="k">The hinge for the vision</div><div class="t">Private team spaces and access</div><div class="d">A private space per department, and access to one specific agent — built now for privacy, later the way departments share agents safely.</div></div>
+  </div>
+</div>
+
+<div class="layer today">
+  <div class="lh"><div class="k">Layer 0 · works today</div><div class="t">Core platform</div></div>
+  <div class="lb">
+    <div class="box green"><div class="t">Agents as configuration</div><div class="d">No software release per agent.</div></div>
+    <div class="box green"><div class="t">Team manager</div><div class="d">Hands each request to a specialist.</div></div>
+    <div class="box green"><div class="t">Review panel</div><div class="d">People approve every draft.</div></div>
+    <div class="box green"><div class="t">Routines</div><div class="d">Repeatable procedures, on request or schedule.</div></div>
+    <div class="box green"><div class="t">Private memory</div><div class="d">Each agent's files are its own.</div></div>
+  </div>
+</div>
+
+<div class="note">Layers 1–3 are specified in the companion documents. Layers 4–5 <b>add only the pieces that connect agents</b>; everything else they need is already built for the first use cases.</div>
+<div class="foot"><span>Agentic Delivery System · Vision</span><span>Status of layers 0–3 from the engineering review of the code</span></div>
