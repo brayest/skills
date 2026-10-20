@@ -1,2 +1,7 @@
 synced
 
+.trash/
+*-workspace/
+*.zip
+.DS_Store
+__pycache__/
